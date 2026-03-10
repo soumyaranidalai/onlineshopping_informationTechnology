@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<body>
+    
+        <!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">{{ category }}</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">Category Page</p>
+                </div>
+            </div>
+        </header>
+<!-- ---------------------------------------------------------------------------------------- -->
+        <h1>heelo</h1>
+        <div class="container">
+            <h2>hoo</h2>
+            <div class="jumbotron">
+                <div class="row">
+                    {% for product in products %}
+                        
+                        <div class="col-md-3">
+                            <div class="card card-body">
+                                <!-- {{ product }} -->
+                                <!-- <h1>{{ product.image }}</h1> -->
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="Product image">
+                                {% else %}
+                                <img src="/static/default.jpg" alt="Default image">
+                                {% endif %}
+                                <h4>{{ product }}</h4>
+                                <h6>Name: {{ product.name }}</h6>
+                                <h6>Price: {{ product.price }} RS</h6>
+                                <h6>Additional details : {{ product.description }}</h6>
+                                <a class="btn btn-primary" href="{% url 'product' product.id %}">View More</a>
+                            </div>
+                        </div>
+                        
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+{% endblock %}               
+        
+
+        
+
+
+        
+        
+
+        
